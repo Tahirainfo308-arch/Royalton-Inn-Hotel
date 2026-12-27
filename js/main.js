@@ -15,13 +15,21 @@ function toast(msg) {
 
 /* Header + progress + to-top */
 const header = $('#siteHeader'), progress = $('#scrollProgress'), toTop = $('#toTop');
-addEventListener('scroll', () => {
+let scrollTicking = false;
+function onScroll() {
   const y = scrollY;
   header.classList.toggle('scrolled', y > 60);
   const max = document.documentElement.scrollHeight - innerHeight;
-  progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+  progress.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
   toTop.classList.toggle('show', y > 700);
+  scrollTicking = false;
+}
+addEventListener('scroll', () => {
+  if (scrollTicking) return;
+  scrollTicking = true;
+  requestAnimationFrame(onScroll);
 }, { passive: true });
+onScroll();
 toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
 
 /* Mobile nav */
@@ -50,14 +58,15 @@ const navObserver = new IntersectionObserver(entries => {
 sections.forEach(s => navObserver.observe(s));
 
 /* Dates: min = today, checkout after checkin */
-const today = new Date().toISOString().split('T')[0];
+const now = new Date();
+const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().split('T')[0];
 function wireDates(inEl, outEl) {
   if (!inEl || !outEl) return;
   inEl.min = today; outEl.min = today;
   inEl.addEventListener('change', () => {
     if (!inEl.value) return;
-    const next = new Date(inEl.value); next.setDate(next.getDate() + 1);
-    outEl.min = next.toISOString().split('T')[0];
+    const next = new Date(inEl.value + 'T00:00:00'); next.setDate(next.getDate() + 1);
+    outEl.min = new Date(next.getTime() - next.getTimezoneOffset() * 60000).toISOString().split('T')[0];
     if (!outEl.value || outEl.value <= inEl.value) outEl.value = outEl.min;
   });
 }
@@ -68,7 +77,7 @@ function fmtDate(v) {
   return new Date(v + 'T00:00:00').toLocaleDateString('en-PK',
     { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 }
-function nights(a, b) { return Math.round((new Date(b) - new Date(a)) / 864e5); }
+function nights(a, b) { return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 864e5); }
 function openWA(text) {
   window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
 }
@@ -85,8 +94,8 @@ $('#quickBook').addEventListener('submit', e => {
 /* Room "Book" buttons -> prefill reservation form */
 $$('.book-room').forEach(btn => btn.addEventListener('click', () => {
   const sel = $('#bfRoom');
-  [...sel.options].forEach(o => { if (o.text === btn.dataset.room) sel.value = o.value || o.text; });
-  sel.selectedIndex = [...sel.options].findIndex(o => o.text === btn.dataset.room);
+  const idx = [...sel.options].findIndex(o => o.text === btn.dataset.room);
+  if (idx >= 0) sel.selectedIndex = idx;
   document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
   toast(btn.dataset.room.split(' — ')[0] + ' selected — add your dates to book.');
 }));
@@ -131,7 +140,8 @@ function restartReviews() {
 }
 $('#revPrev').addEventListener('click', () => showReview(revIndex - 1, true));
 $('#revNext').addEventListener('click', () => showReview(revIndex + 1, true));
-showReview(0); restartReviews();
+showReview(0);
+if (!matchMedia('(pointer:coarse)').matches) restartReviews();
 
 /* Gallery lightbox */
 const gItems = $$('.g-item'), lightbox = $('#lightbox'),

@@ -42,13 +42,13 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
 
   /* Subtle hero parallax */
   const heroImg = document.querySelector('.hero-media img');
-  addEventListener('scroll', () => {
+  if (heroImg) addEventListener('scroll', () => {
     if (scrollY < innerHeight) heroImg.style.translate = `0 ${scrollY * 0.22}px`;
   }, { passive: true });
 }
 
 /* Preloader */
-addEventListener('load', () => {
-  setTimeout(() => document.getElementById('preloader').classList.add('done'), 450);
-});
-setTimeout(() => document.getElementById('preloader').classList.add('done'), 3200);
+const preloader = document.getElementById('preloader');
+function hidePreloader() { if (preloader) preloader.classList.add('done'); }
+addEventListener('load', () => setTimeout(hidePreloader, 450));
+setTimeout(hidePreloader, 3200);
