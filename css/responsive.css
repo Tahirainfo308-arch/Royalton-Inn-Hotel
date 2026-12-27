@@ -1,0 +1,61 @@
+/* Tablet */
+@media (max-width:1024px){
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .room-grid{grid-template-columns:repeat(2,1fr)}
+  .service-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .split{gap:44px}
+  .booking-bar{grid-template-columns:1fr 1fr}
+  .booking-bar label+label{border-left:0}
+  .booking-bar .btn{grid-column:span 2}
+  .topbar span:first-child{display:none}
+  .topbar{justify-content:center}
+}
+/* Mobile nav */
+@media (max-width:860px){
+  html{scroll-padding-top:84px}
+  .section{padding:76px 0}
+  .nav-toggle{display:flex}
+  .nav-links{position:fixed;inset:0;background:linear-gradient(160deg,rgba(7,31,28,.98),rgba(11,46,42,.98));
+    flex-direction:column;justify-content:center;gap:8px;transform:translateX(100%);transition:transform .55s cubic-bezier(.2,.8,.2,1);z-index:110}
+  .nav-links.open{transform:none}
+  .nav-links a{font-family:var(--serif);font-size:1.7rem;padding:10px}
+  .nav-links .btn{font-family:var(--sans);font-size:1rem;margin-top:14px}
+  body.nav-open{overflow:hidden}
+  body.nav-open .nav-toggle span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  body.nav-open .nav-toggle span:nth-child(2){opacity:0}
+  body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  .split{grid-template-columns:1fr}
+  .split-media img{height:380px}
+  .split-media.tall img:first-child{height:420px}
+  .media-float{right:8px;bottom:-26px;height:190px!important}
+  .contact-grid{grid-template-columns:1fr}
+  .hero{padding:150px 5% 90px}
+  .scroll-hint{display:none}
+  .book{background-attachment:scroll}
+}
+/* Phones */
+@media (max-width:620px){
+  .topbar{display:none}
+  .brand-text strong{font-size:.88rem;letter-spacing:.16em}
+  .crest{width:44px;height:44px;font-size:1.3rem}
+  .hero h1{font-size:2.9rem}
+  .hero-cta .btn{width:100%}
+  .booking-bar{grid-template-columns:1fr;padding:18px}
+  .booking-bar .btn{grid-column:auto;width:100%}
+  .booking-bar label{border-bottom:1px solid #eee3cb;padding:10px 4px}
+  .feature-grid,.room-grid,.service-grid,.contact-cards{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .form-row{grid-template-columns:1fr}
+  .book-form,.contact-form{padding:28px 22px}
+  .review-card{padding:38px 24px}
+  .rev-arrow{width:42px;height:42px}
+  .footer-grid{grid-template-columns:1fr;gap:36px}
+  .footer-bottom{justify-content:center;text-align:center}
+  .media-badge{right:12px}
+  .wa-float{right:18px;bottom:18px;width:56px;height:56px}
+  .to-top{right:24px;bottom:88px}
+  .lb-nav{width:42px;height:42px}
+}
